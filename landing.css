@@ -1,0 +1,230 @@
+.landing-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1a1c2c 0%, #0f1117 100%);
+    z-index: 9999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.hero-content {
+    text-align: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 3rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    width: 90%;
+    max-width: 450px;
+}
+
+.glitch {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #4285f4, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Authentication Section */
+.auth-box {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 5px;
+}
+
+.auth-toggle button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.auth-toggle button.active {
+    color: #4285f4;
+    border-bottom: 2px solid #4285f4;
+}
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.glass-input:focus {
+    border-color: #4285f4;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Destination Search Section */
+.destination-box {
+    margin: 25px 0;
+    text-align: left;
+}
+
+.input-label {
+    font-size: 11px;
+    color: #4285f4;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.location-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.loc-icon-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.loc-icon-btn:hover {
+    background: rgba(66, 133, 244, 0.2);
+}
+
+.glow-button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(66, 133, 244, 0.4);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glow-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(66, 133, 244, 0.7);
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: rgba(66, 133, 244, 0.15);
+    color: #4285f4;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-hint {
+    margin-top: 20px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Health Options Selection (Registration tab) */
+.health-options {
+    margin-top: 15px !important; /* exactly 15px spacing below the password box */
+    margin-bottom: 24px !important; /* space below the health selector container */
+    text-align: center;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 16px;
+    animation: fadeInSlide 0.4s ease forwards;
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.health-options-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.45) !important; /* same font color as login/register tab */
+    text-transform: none !important; /* same case style */
+    font-weight: 700 !important; /* same weight as login/register */
+    margin-bottom: 16px !important;
+    letter-spacing: normal !important;
+    display: block !important;
+    text-align: center !important;
+}
+
+.health-pills {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important; /* clean vertical spacing between option boxes */
+}
+
+.health-pill-btn {
+    all: unset;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+}
+
+.health-pill-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+.health-pill-btn.active {
+    background: rgba(0, 0, 0, 0.55) !important;
+    border: 1px solid #4285f4 !important;
+    color: #4285f4 !important;
+    box-shadow: 0 0 14px rgba(66, 133, 244, 0.35) !important;
+    font-weight: 700 !important;
+}

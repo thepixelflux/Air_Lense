@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AirLense — Neighbourhood-level Air Quality Index explorer">
+    <title>AirLense — Google AQI Interactive Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="landing.css?v=1.2">
+</head>
+
+<body>
+    <div id="landing-page" class="landing-container">
+        <div class="hero-content">
+            <h1 class="glitch">AirLense</h1>
+            
+            <div class="auth-box">
+                <div class="auth-toggle">
+                    <button id="login-tab" class="active">Login</button>
+                    <button id="register-tab">Register</button>
+                </div>
+                <input type="text" id="auth-username" placeholder="Username" class="glass-input">
+                <input type="password" id="auth-password" placeholder="Password" class="glass-input">
+                
+                <div id="health-options-container" class="health-options hidden">
+                    <p class="health-options-title">Select your Health Profile (Optional)</p>
+                    <div class="health-pills">
+                        <button type="button" class="health-pill-btn" data-tag="runner">Runner</button>
+                        <button type="button" class="health-pill-btn" data-tag="asthma">Asthma</button>
+                        <button type="button" class="health-pill-btn" data-tag="children">Child Care</button>
+                        <button type="button" class="health-pill-btn" data-tag="elderly">Senior</button>
+                    </div>
+                </div>
+
+                <p id="auth-message" style="color: #ff4d4d; font-size: 0.85rem; height: 1.2rem; margin-top: 5px; margin-bottom: 0;"></p>
+            </div>
+
+            <div class="destination-box">
+                <p class="input-label">Where are you heading?</p>
+                <div class="location-wrapper">
+                    <input type="text" id="landing-search" placeholder="Enter destination (e.g. Manipal)" class="glass-input">
+                    <button class="loc-icon-btn">📍</button>
+                </div>
+            </div>
+
+            <button id="enter-app-btn" class="glow-button">Start Exploring</button>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="view-toggle hidden" id="view-toggle">
+        <button id="toggle-heatmap-btn" class="active">🔥 Heatmap</button>
+        <button id="toggle-map-btn">🗺️ Map Only</button>
+        <span style="color: rgba(255,255,255,0.2); margin: 0 4px;">|</span>
+        <button id="theme-toggle-btn">☀️ Light</button>
+    </div>
+
+    <div id="sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <div class="logo-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🌬️</span>
+                    <h1>AirLense</h1>
+                </div>
+                <p class="tagline">Powered by Google Air Quality</p>
+            </div>
+            
+            <div id="user-profile-badge" class="user-profile-badge hidden">
+                <div class="user-profile-info">
+                    <span class="user-avatar">👤</span>
+                    <div class="user-meta">
+                        <span id="user-profile-name">Guest</span>
+                        <div id="user-tags" class="user-tags"></div>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn" title="Logout">🚪</button>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <form id="search-form" autocomplete="off">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search any location..." aria-label="Search location">
+                    <button type="submit" id="search-btn" aria-label="Search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+            <ul id="autocomplete-list" class="autocomplete-list"></ul>
+        </div>
+
+        <div id="report-section" class="report-section hidden">
+            <div class="report-header">
+                <h2 id="report-location">—</h2>
+                <span id="report-time" class="report-time"></span>
+            </div>
+            <div id="aqi-badge" class="aqi-badge">
+                <div class="aqi-value-wrapper">
+                    <span class="aqi-label">US AQI</span>
+                    <span id="aqi-value" class="aqi-value">—</span>
+                </div>
+                <span id="aqi-category" class="aqi-category">—</span>
+            </div>
+            <!-- Personalized Health Shield Advisory -->
+            <div id="personalized-advisory" class="personalized-advisory hidden">
+                <div class="personal-adv-header">
+                    <span class="pulse-dot"></span>
+                    <h3>🛡️ Personal Health Shield</h3>
+                </div>
+                <div id="personalized-advisory-content" class="personalized-advisory-content">
+                    <!-- Dynamic personal recommendations injected here -->
+                </div>
+            </div>
+
+            <div id="health-advisory" class="health-advisory">
+                <h3>🫁 Health Advisory</h3>
+                <p id="health-text"></p>
+            </div>
+            <div class="pollutants-section">
+                <h3>Pollutants (Google Data)</h3>
+                <div id="pollutant-grid" class="pollutant-grid"></div>
+            </div>
+        </div>
+
+        <div id="placeholder-section" class="placeholder-section">
+            <div class="placeholder-icon">🗺️</div>
+            <p>Search for a location to see its <strong>detailed Google AQI report</strong></p>
+            <p class="placeholder-hint">Zoom out to see the global heatmap tile overlay</p>
+        </div>
+
+        <div class="legend-section">
+            <h3>US AQI Scale</h3>
+            <div class="legend-bar"></div>
+            <div class="legend-labels">
+                <span>0 Good</span>
+                <span>50</span>
+                <span>100</span>
+                <span>150</span>
+                <span>200</span>
+                <span>300+</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="api-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-icon">🔐</div>
+            <h2>Google Cloud Setup</h2>
+            <p>AirLense securely operates fully locally. Please provide your Google API keys below.</p>
+            <input type="text" id="api-key-aq" placeholder="Air Quality API Key (AIzaSy...)">
+            <input type="text" id="api-key-geo" placeholder="Geocoding API Key (AIzaSy...)">
+            <button id="api-key-save">Launch AirLense</button>
+        </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="mockApi.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
