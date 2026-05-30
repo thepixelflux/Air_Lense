@@ -135,10 +135,10 @@
         $btnTheme.addEventListener('click', () => {
             isDarkMode = !isDarkMode;
             if (isDarkMode) {
-                $btnTheme.textContent = '☀️ Light';
+                $btnTheme.textContent = 'Light';
                 baseLayer.setUrl('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png');
             } else {
-                $btnTheme.textContent = '🌙 Dark';
+                $btnTheme.textContent = 'Dark';
                 baseLayer.setUrl('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png');
             }
         });
@@ -304,31 +304,31 @@
         const place = city ? ` in ${city}` : '';
         if (aqi <= 50) {
             switch (tag) {
-                case 'asthma': return { icon: '🌬️', text: `<strong>Asthma Shield${place}:</strong> 💚 Safe to open windows and ventilate indoors.` };
-                case 'runner': return { icon: '🏃', text: `<strong>Runner Advisory${place}:</strong> 💚 Perfect outdoor training conditions!` };
-                case 'children': return { icon: '👶', text: `<strong>Child Safety${place}:</strong> 💚 No risk. Excellent for outdoor play.` };
-                case 'elderly': return { icon: '🧓', text: `<strong>Senior Watch${place}:</strong> 💚 Healthy air. Great for a brisk walk.` };
+                case 'asthma': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#c084fc; display:inline-block; vertical-align:middle;"><path d="M12.8 18a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5h-9m9 0h6m-12.2-5a2.5 2.5 0 1 1-2.5-2.5m2.5 2.5h13.4m-4.6-5a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5H2"/></svg>', text: `<strong>Asthma Shield${place}:</strong> Safe to open windows and ventilate indoors.` };
+                case 'runner': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#ff7e00; display:inline-block; vertical-align:middle;"><path d="M18 8h-4.5l-2-3H8v3h2.5l2 3h-3.5l-2.5 4H4v3h4.5l2-3.5H15l2 3.5h4.5v-3h-2.5l-2.5-4h3.5v-3z"/><circle cx="15" cy="3" r="1.5"/></svg>', text: `<strong>Runner Advisory${place}:</strong> Perfect outdoor training conditions!` };
+                case 'children': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#38bdf8; display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>', text: `<strong>Child Safety${place}:</strong> No risk. Excellent for outdoor play.` };
+                case 'elderly': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#34d399; display:inline-block; vertical-align:middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', text: `<strong>Senior Watch${place}:</strong> Healthy air. Great for a brisk walk.` };
             }
         } else if (aqi <= 100) {
             switch (tag) {
-                case 'asthma': return { icon: '🌬️', text: `<strong>Asthma Shield${place}:</strong> 💛 Moderate levels. Sensitive individuals should monitor symptoms.` };
-                case 'runner': return { icon: '🏃', text: `<strong>Runner Advisory${place}:</strong> 💛 Good conditions, but monitor throat irritation on long runs.` };
-                case 'children': return { icon: '👶', text: `<strong>Child Safety${place}:</strong> 💛 Safe, but monitor children for coughs or congestion.` };
-                case 'elderly': return { icon: '🧓', text: `<strong>Senior Watch${place}:</strong> 💛 Safe, but keep an eye on cardiovascular fatigue.` };
+                case 'asthma': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#c084fc; display:inline-block; vertical-align:middle;"><path d="M12.8 18a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5h-9m9 0h6m-12.2-5a2.5 2.5 0 1 1-2.5-2.5m2.5 2.5h13.4m-4.6-5a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5H2"/></svg>', text: `<strong>Asthma Shield${place}:</strong> Moderate levels. Sensitive individuals should monitor symptoms.` };
+                case 'runner': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#ff7e00; display:inline-block; vertical-align:middle;"><path d="M18 8h-4.5l-2-3H8v3h2.5l2 3h-3.5l-2.5 4H4v3h4.5l2-3.5H15l2 3.5h4.5v-3h-2.5l-2.5-4h3.5v-3z"/><circle cx="15" cy="3" r="1.5"/></svg>', text: `<strong>Runner Advisory${place}:</strong> Good conditions, but monitor throat irritation on long runs.` };
+                case 'children': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#38bdf8; display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>', text: `<strong>Child Safety${place}:</strong> Safe, but monitor children for coughs or congestion.` };
+                case 'elderly': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#34d399; display:inline-block; vertical-align:middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', text: `<strong>Senior Watch${place}:</strong> Safe, but keep an eye on cardiovascular fatigue.` };
             }
         } else if (aqi <= 150) {
             switch (tag) {
-                case 'asthma': return { icon: '🌬️', text: `<strong>Asthma Shield${place}:</strong> 🧡 WARNING: High risk! Limit outdoor activity. Carry your inhaler.` };
-                case 'runner': return { icon: '🏃', text: `<strong>Runner Advisory${place}:</strong> 🧡 WARNING: Sub-optimal air. Avoid high-intensity cardio. Run indoors.` };
-                case 'children': return { icon: '👶', text: `<strong>Child Safety${place}:</strong> 🧡 WARNING: Children should limit prolonged outdoor exertion.` };
-                case 'elderly': return { icon: '🧓', text: `<strong>Senior Watch${place}:</strong> 🧡 WARNING: Limit prolonged outdoor walking. Rest often.` };
+                case 'asthma': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#c084fc; display:inline-block; vertical-align:middle;"><path d="M12.8 18a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5h-9m9 0h6m-12.2-5a2.5 2.5 0 1 1-2.5-2.5m2.5 2.5h13.4m-4.6-5a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5H2"/></svg>', text: `<strong>Asthma Shield${place}:</strong> WARNING: High risk! Limit outdoor activity. Carry your inhaler.` };
+                case 'runner': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#ff7e00; display:inline-block; vertical-align:middle;"><path d="M18 8h-4.5l-2-3H8v3h2.5l2 3h-3.5l-2.5 4H4v3h4.5l2-3.5H15l2 3.5h4.5v-3h-2.5l-2.5-4h3.5v-3z"/><circle cx="15" cy="3" r="1.5"/></svg>', text: `<strong>Runner Advisory${place}:</strong> WARNING: Sub-optimal air. Avoid high-intensity cardio. Run indoors.` };
+                case 'children': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#38bdf8; display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>', text: `<strong>Child Safety${place}:</strong> WARNING: Children should limit prolonged outdoor exertion.` };
+                case 'elderly': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#34d399; display:inline-block; vertical-align:middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', text: `<strong>Senior Watch${place}:</strong> WARNING: Limit prolonged outdoor walking. Rest often.` };
             }
         } else {
             switch (tag) {
-                case 'asthma': return { icon: '🌬️', text: `<strong>Asthma Shield${place}:</strong> 💗 CRITICAL: Avoid outdoor exposure. Stay in an air-conditioned room.` };
-                case 'runner': return { icon: '🏃', text: `<strong>Runner Advisory${place}:</strong> 💗 DANGER: High exposure risk. Do NOT run outdoors.` };
-                case 'children': return { icon: '👶', text: `<strong>Child Safety${place}:</strong> 💗 DANGER: Keep children indoors with active air filtration.` };
-                case 'elderly': return { icon: '🧓', text: `<strong>Senior Watch${place}:</strong> 💗 DANGER: Stay indoors. Elevated risk of breathing stress.` };
+                case 'asthma': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#c084fc; display:inline-block; vertical-align:middle;"><path d="M12.8 18a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5h-9m9 0h6m-12.2-5a2.5 2.5 0 1 1-2.5-2.5m2.5 2.5h13.4m-4.6-5a2.5 2.5 0 1 0-2.5-2.5m2.5 2.5H2"/></svg>', text: `<strong>Asthma Shield${place}:</strong> CRITICAL: Avoid outdoor exposure. Stay in an air-conditioned room.` };
+                case 'runner': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#ff7e00; display:inline-block; vertical-align:middle;"><path d="M18 8h-4.5l-2-3H8v3h2.5l2 3h-3.5l-2.5 4H4v3h4.5l2-3.5H15l2 3.5h4.5v-3h-2.5l-2.5-4h3.5v-3z"/><circle cx="15" cy="3" r="1.5"/></svg>', text: `<strong>Runner Advisory${place}:</strong> DANGER: High exposure risk. Do NOT run outdoors.` };
+                case 'children': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#38bdf8; display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>', text: `<strong>Child Safety${place}:</strong> DANGER: Keep children indoors with active air filtration.` };
+                case 'elderly': return { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:#34d399; display:inline-block; vertical-align:middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', text: `<strong>Senior Watch${place}:</strong> DANGER: Stay indoors. Elevated risk of breathing stress.` };
             }
         }
         return null;
@@ -345,10 +345,10 @@
             $tagsContainer.innerHTML = '';
             
             const tagEmojiMap = {
-                runner: '🏃 Runner',
-                asthma: '🌬️ Asthma',
-                children: '👶 Child',
-                elderly: '🧓 Senior'
+                runner: 'Runner',
+                asthma: 'Asthma',
+                children: 'Child',
+                elderly: 'Senior'
             };
             
             user.healthTags.forEach(tag => {
@@ -402,7 +402,7 @@
             } else {
                 $personalContent.innerHTML = `
                     <div class="adv-item">
-                        <span class="adv-icon">🛡️</span>
+                        <span class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; color: #60a5fa;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
                         <span class="adv-text">No active health profiles selected. Update your profile during registration for tailored recommendations.</span>
                     </div>
                 `;

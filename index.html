@@ -48,7 +48,7 @@
                 <p class="input-label">Where are you heading?</p>
                 <div class="location-wrapper">
                     <input type="text" id="landing-search" placeholder="Enter destination (e.g. Manipal)" class="glass-input">
-                    <button class="loc-icon-btn">📍</button>
+                    <button class="loc-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px; display: inline-block; vertical-align: middle;"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg></button>
                 </div>
             </div>
 
@@ -59,17 +59,16 @@
     <div id="map"></div>
 
     <div class="view-toggle hidden" id="view-toggle">
-        <button id="toggle-heatmap-btn" class="active">🔥 Heatmap</button>
-        <button id="toggle-map-btn">🗺️ Map Only</button>
+        <button id="toggle-heatmap-btn" class="active">Heatmap</button>
+        <button id="toggle-map-btn">Map Only</button>
         <span style="color: rgba(255,255,255,0.2); margin: 0 4px;">|</span>
-        <button id="theme-toggle-btn">☀️ Light</button>
+        <button id="theme-toggle-btn">Light</button>
     </div>
 
     <div id="sidebar" class="sidebar hidden">
         <div class="sidebar-header">
             <div class="logo-wrapper">
                 <div class="logo">
-                    <span class="logo-icon">🌬️</span>
                     <h1>AirLense</h1>
                 </div>
                 <p class="tagline">Powered by Google Air Quality</p>
@@ -77,13 +76,13 @@
             
             <div id="user-profile-badge" class="user-profile-badge hidden">
                 <div class="user-profile-info">
-                    <span class="user-avatar">👤</span>
+                    <span class="user-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px; color: #4285f4; display: inline-block; vertical-align: middle;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                     <div class="user-meta">
                         <span id="user-profile-name">Guest</span>
                         <div id="user-tags" class="user-tags"></div>
                     </div>
                 </div>
-                <button id="logout-btn" class="logout-btn" title="Logout">🚪</button>
+                <button id="logout-btn" class="logout-btn" title="Logout">Logout</button>
             </div>
         </div>
 
@@ -122,7 +121,7 @@
             <div id="personalized-advisory" class="personalized-advisory hidden">
                 <div class="personal-adv-header">
                     <span class="pulse-dot"></span>
-                    <h3>🛡️ Personal Health Shield</h3>
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: #60a5fa;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Personal Health Shield</h3>
                 </div>
                 <div id="personalized-advisory-content" class="personalized-advisory-content">
                     <!-- Dynamic personal recommendations injected here -->
@@ -130,7 +129,7 @@
             </div>
 
             <div id="health-advisory" class="health-advisory">
-                <h3>🫁 Health Advisory</h3>
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: #a78bfa;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Health Advisory</h3>
                 <p id="health-text"></p>
             </div>
             <div class="pollutants-section">
@@ -140,7 +139,7 @@
         </div>
 
         <div id="placeholder-section" class="placeholder-section">
-            <div class="placeholder-icon">🗺️</div>
+            <div class="placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 48px; height: 48px; color: rgba(255, 255, 255, 0.2); display: inline-block;"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></div>
             <p>Search for a location to see its <strong>detailed Google AQI report</strong></p>
             <p class="placeholder-hint">Zoom out to see the global heatmap tile overlay</p>
         </div>
@@ -161,7 +160,7 @@
 
     <div id="api-modal" class="modal-overlay">
         <div class="modal">
-            <div class="modal-icon">🔐</div>
+            <div class="modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 48px; height: 48px; color: #4285f4; display: inline-block; margin-bottom: 8px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
             <h2>Google Cloud Setup</h2>
             <p>AirLense securely operates fully locally. Please provide your Google API keys below.</p>
             <input type="text" id="api-key-aq" placeholder="Air Quality API Key (AIzaSy...)">

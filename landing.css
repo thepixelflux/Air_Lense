@@ -18,7 +18,7 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     padding: 3rem;
-    border-radius: 30px;
+    border-radius: 0px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.03);
     width: 90%;
@@ -68,7 +68,7 @@
 .glass-input {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border-radius: 0px;
     padding: 12px 15px;
     color: white;
     outline: none;
@@ -105,7 +105,7 @@
 .loc-icon-btn {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border-radius: 0px;
     padding: 0 12px;
     cursor: pointer;
     font-size: 18px;
@@ -124,15 +124,31 @@
     background: #4285f4;
     color: white;
     border: none;
-    border-radius: 50px;
+    border-radius: 0px;
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(66, 133, 244, 0.4);
     transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .glow-button:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 40px rgba(66, 133, 244, 0.7);
+    background: #3370d4;
+}
+
+.glow-button:focus,
+.glow-button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+.glow-button:active {
+    transform: scale(0.98);
+    background: #245cb2;
+}
+
+.glow-button:disabled {
+    background: #5c8bd6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .badge {
@@ -140,7 +156,7 @@
     padding: 5px 12px;
     background: rgba(66, 133, 244, 0.15);
     color: #4285f4;
-    border-radius: 20px;
+    border-radius: 0px;
     font-size: 11px;
     font-weight: 700;
     margin-bottom: 15px;
@@ -160,7 +176,7 @@
     text-align: center;
     background: rgba(255, 255, 255, 0.01);
     border: 1px solid rgba(255, 255, 255, 0.03);
-    border-radius: 16px;
+    border-radius: 0px;
     padding: 16px;
     animation: fadeInSlide 0.4s ease forwards;
 }
@@ -199,7 +215,7 @@
     box-sizing: border-box;
     background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 12px !important;
+    border-radius: 0px !important;
     padding: 10px 12px !important;
     color: rgba(255, 255, 255, 0.8) !important;
     font-family: 'Inter', sans-serif !important;
